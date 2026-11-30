@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-18T14:46:17.785Z",
+  "exportedAt": "2026-11-30T16:12:50.564Z",
   "months": [
     {
       "anno": 2022,
@@ -1953,6 +1953,22 @@
       "regali": 200,
       "altro_e": 0,
       "spese_tot": 4634.310000000003
+    },
+    {
+      "anno": 2026,
+      "mese_num": 11,
+      "caixabank": 8883.78,
+      "spese_tot": 2034.229999999996,
+      "revolut": 68.66,
+      "edenred": 348.23,
+      "paypal": 806.19,
+      "cash": 215.59,
+      "tr_cash": 16151.4,
+      "tr_azioni": 18997,
+      "tr_bond": 4954,
+      "banco_brasil": 16009.62,
+      "yoroy": 386.6,
+      "merrill": 2531.87
     }
   ],
   "transactions": [
@@ -2003,6 +2019,66 @@
       "importo": 20,
       "rate_used": 1,
       "importo_eur": 20
+    },
+    {
+      "id": "1796055016336-gxd7p",
+      "anno": 2026,
+      "mese_num": 11,
+      "giorno": 30,
+      "categoria": "salario_mp",
+      "conto": "caixabank",
+      "valuta": "EUR",
+      "importo": 2890.75,
+      "rate_used": 1,
+      "importo_eur": 2890.75
+    },
+    {
+      "id": "1796055036805-a1wbm",
+      "anno": 2026,
+      "mese_num": 11,
+      "giorno": 30,
+      "categoria": "ticket_rest",
+      "conto": "edenred",
+      "valuta": "EUR",
+      "importo": 209,
+      "rate_used": 1,
+      "importo_eur": 209
+    },
+    {
+      "id": "1796055098020-vv19e",
+      "anno": 2026,
+      "mese_num": 11,
+      "giorno": 30,
+      "categoria": "costellazioni",
+      "conto": "cash",
+      "valuta": "EUR",
+      "importo": 130,
+      "rate_used": 1,
+      "importo_eur": 130
+    },
+    {
+      "id": "1796055127680-nejcp",
+      "anno": 2026,
+      "mese_num": 11,
+      "giorno": 30,
+      "categoria": "costellazioni",
+      "conto": "paypal",
+      "valuta": "EUR",
+      "importo": 175,
+      "rate_used": 1,
+      "importo_eur": 175
+    },
+    {
+      "id": "1796055138852-lbsj4",
+      "anno": 2026,
+      "mese_num": 11,
+      "giorno": 30,
+      "categoria": "costellazioni",
+      "conto": "revolut",
+      "valuta": "EUR",
+      "importo": 15,
+      "rate_used": 1,
+      "importo_eur": 15
     }
   ],
   "ricorrenti": [
@@ -2167,17 +2243,17 @@
     {
       "code": "BRL",
       "symbol": "R$",
-      "rate": 0.16
+      "rate": 0.17
     },
     {
       "code": "USD",
       "symbol": "$",
-      "rate": 0.89
+      "rate": 0.92
     },
     {
       "code": "ADA",
       "symbol": "₳",
-      "rate": 0.17
+      "rate": 0.13
     }
   ],
   "accountStatus": {
