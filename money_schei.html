@@ -814,7 +814,7 @@ function loadData(){
 function saveData(data){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }catch(e){ showMsg('Impossibile salvare nel browser: '+e.message, 'err'); } }
 let DATA = loadData();
 let REMOTE_SNAPSHOT_ACTIVE = false;
-function markRealEdit(){ try{ localStorage.setItem('money_schei_has_real_edits','1'); }catch(e){} }
+function markRealEdit(){ try{ localStorage.setItem('money_schei_has_real_edits','1'); localStorage.setItem('money_schei_last_edit_ts', String(Date.now())); }catch(e){} }
 // The mortgage is a genuine fixed-rate loan: the residual balance declines by
 // exactly the same fixed payment every single month, with no exceptions, for
 // its entire life. Two earlier versions of this page got this wrong (one
@@ -2622,14 +2622,25 @@ function renderAll(){
   requestAnimationFrame(()=> renderCharts());
 }
 (async function finalBootstrap(){
-  let hasRealEdits = false;
-  try{ hasRealEdits = localStorage.getItem('money_schei_has_real_edits')==='1'; }catch(e){}
-  if(!hasRealEdits){
+  let hasRealEdits = false, lastEditTs = 0;
+  try{ hasRealEdits = localStorage.getItem('money_schei_has_real_edits')==='1'; lastEditTs = Number(localStorage.getItem('money_schei_last_edit_ts'))||0; }catch(e){}
+  {
     try{
       const resp = await fetch('./data.json', {cache:'no-store'});
       if(resp.ok){
         const remote = await resp.json();
-        if(remote && Array.isArray(remote.months)){
+        // The published data.json wins unless this device has edits made AFTER that file
+        // was exported. (Before: any local edit blocked every later data.json update.)
+        const remoteTs = Date.parse(remote && remote.exportedAt) || 0;
+        const useRemote = !hasRealEdits || remoteTs > lastEditTs;
+        if(useRemote && remote && Array.isArray(remote.months)){
+          if(hasRealEdits){
+            // Silent safety copy of what this device had, then behave as a clean viewer again.
+            try{
+              localStorage.setItem('money_schei_backup_before_remote', JSON.stringify({ savedAt:new Date().toISOString(), data:DATA, ricorrenti:RICORRENTI }));
+              localStorage.removeItem('money_schei_has_real_edits'); localStorage.removeItem('money_schei_last_edit_ts');
+            }catch(e){}
+          }
           DATA.months = remote.months;
           DATA.transactions = Array.isArray(remote.transactions) ? remote.transactions : [];
           if(Array.isArray(remote.ricorrenti)) RICORRENTI = remote.ricorrenti;
